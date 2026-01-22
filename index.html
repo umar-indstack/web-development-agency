@@ -8,6 +8,7 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Open Sans',sans-serif; background:#ffffff; color:#2d3748; line-height:1.7; }
+img { max-width:100%; height:auto; display:block; }
 
 header { background:#ffffff; color:#2d3748; position:sticky; top:0; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
 .header-main { max-width:1200px; margin:0 auto; padding:20px 30px; display:flex; align-items:center; justify-content:space-between; }
@@ -121,20 +122,104 @@ footer { background:#1a202c; color:#cbd5e0; padding:80px 30px 40px; }
   .service-card:nth-child(n) { grid-column:span 6; }
 }
 @media (max-width:900px){
+  .header-main { padding:20px 25px; }
+  .hero { padding:100px 25px 80px; }
   .hero h1 { font-size:48px; }
+  .hero-bg-image { width:100%; opacity:0.1; }
+  .hero-features { gap:35px; }
+  .quote-section { padding:40px 30px; }
   .quote-form { grid-template-columns:1fr; }
+  .services, .packages, .process, .testimonials, .cta { padding:80px 25px; }
+  .services-masonry { grid-template-columns:repeat(6,1fr); }
+  .service-card:nth-child(n) { grid-column:span 6; }
   .packages-grid, .testimonials-grid { grid-template-columns:1fr; }
   .stats-grid { grid-template-columns:repeat(2,1fr); }
   .process-steps { grid-template-columns:repeat(2,1fr); }
 }
 @media (max-width:768px){
-  .nav-links { position:fixed; top:70px; left:-100%; width:100%; background:white; flex-direction:column; padding:30px; gap:20px; transition:left .3s; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+  .header-main { padding:16px 20px; }
+  .logo { font-size:24px; }
+  .nav-links { position:fixed; top:70px; left:-100%; width:100%; background:white; flex-direction:column; padding:30px 20px; gap:20px; transition:left .3s; box-shadow:0 4px 20px rgba(0,0,0,0.1); z-index:999; }
   .nav-links.active{ left:0; }
   .mobile-menu-toggle{ display:flex; }
-  .hero h1 { font-size:36px; }
-  .hero-features { flex-direction:column; gap:30px; }
-  .stats-grid, .process-steps { grid-template-columns:1fr; }
-  .footer-content { grid-template-columns:repeat(2,1fr); }
+  .btn-primary { padding:12px 24px; font-size:14px; }
+  .hero { padding:90px 20px 60px; }
+  .hero-badge { padding:8px 18px; font-size:12px; }
+  .hero h1 { font-size:32px; line-height:1.2; }
+  .hero p { font-size:18px; }
+  .hero-features { flex-direction:column; gap:25px; }
+  .hero-feature-icon { font-size:40px; }
+  .quote-section { padding:35px 25px; margin-top:40px; }
+  .quote-section h3 { font-size:24px; }
+  .quote-form { gap:20px; }
+  .form-group input, .form-group select, .form-group textarea { padding:14px; }
+  .services, .packages, .process, .testimonials, .cta { padding:60px 20px; }
+  .services-header, .packages-header, .process-header, .testimonials-header { margin-bottom:50px; }
+  .services-header h2, .packages-header h2, .process-header h2, .testimonials-header h2 { font-size:36px; }
+  .services-header p, .packages-header p { font-size:16px; }
+  .service-card { padding:30px 25px; }
+  .service-image { height:150px; }
+  .service-card h3 { font-size:22px; }
+  .stats { padding:60px 20px; }
+  .stats-grid { grid-template-columns:1fr; gap:30px; }
+  .stat-number { font-size:56px; }
+  .packages-grid { grid-template-columns:1fr; gap:25px; }
+  .package-card { padding:40px 30px; }
+  .package-image { height:120px; }
+  .package-price { font-size:48px; }
+  .process-steps { grid-template-columns:1fr; gap:20px; }
+  .step-number { width:60px; height:60px; font-size:28px; }
+  .step-content h3 { font-size:18px; }
+  .step-content p { font-size:14px; }
+  .testimonials-grid { grid-template-columns:1fr; gap:25px; }
+  .testimonial-card { padding:30px 25px; }
+  .testimonial-text { font-size:15px; }
+  .cta { padding:60px 20px; }
+  .cta h2 { font-size:36px; }
+  .cta p { font-size:18px; }
+  .footer-content { grid-template-columns:1fr; gap:35px; }
+  footer { padding:60px 20px 30px; }
+}
+@media (max-width:480px){
+  .header-main { padding:16px 15px; }
+  .logo { font-size:20px; }
+  .btn-primary { padding:10px 20px; font-size:13px; }
+  .hero { padding:80px 15px 50px; }
+  .hero-badge { padding:6px 14px; font-size:11px; }
+  .hero h1 { font-size:28px; }
+  .hero p { font-size:16px; margin-bottom:40px; }
+  .hero-features { gap:20px; }
+  .hero-feature-icon { font-size:36px; }
+  .hero-feature-text { font-size:14px; }
+  .quote-section { padding:30px 20px; margin-top:30px; }
+  .quote-section h3 { font-size:20px; }
+  .form-group label { font-size:12px; }
+  .form-group input, .form-group select, .form-group textarea { padding:12px; font-size:14px; }
+  .services, .packages, .process, .testimonials, .cta { padding:50px 15px; }
+  .services-header, .packages-header, .process-header, .testimonials-header { margin-bottom:40px; }
+  .services-header h2, .packages-header h2, .process-header h2, .testimonials-header h2, .cta h2 { font-size:28px; }
+  .services-header p, .packages-header p { font-size:15px; }
+  .service-card { padding:25px 20px; }
+  .service-image { height:120px; }
+  .service-card h3 { font-size:20px; }
+  .service-card p { font-size:14px; }
+  .stats { padding:50px 15px; }
+  .stats-grid { gap:25px; }
+  .stat-number { font-size:48px; }
+  .package-card { padding:35px 25px; }
+  .package-image { height:100px; }
+  .package-card h3 { font-size:26px; }
+  .package-price { font-size:40px; }
+  .package-list li { font-size:14px; }
+  .step-number { width:50px; height:50px; font-size:24px; }
+  .step-content h3 { font-size:16px; }
+  .step-content p { font-size:13px; }
+  .testimonial-card { padding:25px 20px; }
+  .testimonial-text { font-size:14px; }
+  .cta { padding:50px 15px; }
+  .cta h2 { font-size:32px; }
+  .cta p { font-size:16px; }
+  footer { padding:50px 15px 25px; }
 }
 </style>
 </head>
@@ -507,8 +592,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   const toggle=document.getElementById('mobileMenuToggle');
   const nav=document.getElementById('navLinks');
   if(toggle && nav){
-    toggle.addEventListener('click',()=>{toggle.classList.toggle('active');nav.classList.toggle('active');});
-    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.classList.remove('active');nav.classList.remove('active');}));
+    toggle.addEventListener('click',()=>{
+      toggle.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow=nav.classList.contains('active')?'hidden':'';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      toggle.classList.remove('active');
+      nav.classList.remove('active');
+      document.body.style.overflow='';
+    }));
   }
 });
 </script>
