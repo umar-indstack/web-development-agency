@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WebCraft | Professional Web Development Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Open Sans',sans-serif; background:#ffffff; color:#2d3748; line-height:1.7; }
+
+header { background:#ffffff; color:#2d3748; position:sticky; top:0; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.header-main { max-width:1200px; margin:0 auto; padding:20px 30px; display:flex; align-items:center; justify-content:space-between; }
+.logo { font-family:'Merriweather',serif; font-size:28px; font-weight:900; color:#f59e0b; }
+.nav-links { list-style:none; display:flex; gap:35px; }
+.nav-links a { color:#4a5568; text-decoration:none; font-weight:600; font-size:15px; transition:color .3s; }
+.nav-links a:hover { color:#f59e0b; }
+.btn-primary { padding:14px 32px; background:#f59e0b; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer; text-decoration:none; transition:.3s; display:inline-block; font-size:15px; }
+.btn-primary:hover { background:#d97706; transform:translateY(-2px); box-shadow:0 6px 20px rgba(245,158,11,0.3); }
+.mobile-menu-toggle { display:none; flex-direction:column; gap:5px; background:transparent; border:none; cursor:pointer; padding:5px; }
+.mobile-menu-toggle span { width:26px; height:3px; background:#2d3748; transition:.3s; }
+
+.hero { background:linear-gradient(135deg,#fef3c7 0%,#ffffff 100%); padding:120px 30px 100px; position:relative; }
+.hero-bg-image { position:absolute; top:0; right:0; width:50%; height:100%; background:url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80') center/cover; opacity:0.15; }
+.hero-container { max-width:1200px; margin:0 auto; text-align:center; position:relative; z-index:1; }
+.hero-badge { display:inline-block; padding:10px 24px; background:#fef3c7; border-radius:50px; font-size:14px; font-weight:700; color:#92400e; margin-bottom:30px; }
+.hero h1 { font-family:'Merriweather',serif; font-size:64px; font-weight:900; margin-bottom:30px; color:#1a202c; line-height:1.2; }
+.hero p { font-size:22px; color:#4a5568; margin-bottom:50px; max-width:700px; margin-left:auto; margin-right:auto; }
+.hero-features { display:flex; justify-content:center; gap:50px; margin-bottom:60px; flex-wrap:wrap; }
+.hero-feature { text-align:center; }
+.hero-feature-icon { font-size:48px; margin-bottom:15px; }
+.hero-feature-text { font-size:16px; color:#4a5568; font-weight:600; }
+.quote-section { max-width:1000px; margin:60px auto 0; background:white; padding:50px; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.1); }
+.quote-section h3 { font-size:28px; font-weight:800; margin-bottom:30px; color:#1a202c; text-align:center; }
+.quote-form { display:grid; grid-template-columns:repeat(2,1fr); gap:25px; }
+.form-group { }
+.form-group.full { grid-column:1/-1; }
+.form-group label { display:block; font-weight:700; font-size:14px; margin-bottom:10px; color:#2d3748; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:16px; border:2px solid #e2e8f0; border-radius:8px; font-size:15px; transition:border-color .3s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:#f59e0b; }
+.form-group textarea { resize:vertical; min-height:120px; }
+
+.services { background:#ffffff; padding:100px 30px; }
+.services-header { max-width:1200px; margin:0 auto 70px; text-align:center; }
+.services-header h2 { font-family:'Merriweather',serif; font-size:48px; font-weight:900; margin-bottom:20px; color:#1a202c; }
+.services-header p { font-size:18px; color:#4a5568; }
+.services-masonry { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(12,1fr); gap:25px; }
+.service-card { background:#f9fafb; padding:40px; border-radius:12px; transition:all .3s; }
+.service-card:nth-child(1) { grid-column:span 6; background:linear-gradient(135deg,#fef3c7,#ffffff); }
+.service-card:nth-child(2) { grid-column:span 6; background:linear-gradient(135deg,#ffffff,#fef3c7); }
+.service-card:nth-child(3) { grid-column:span 4; }
+.service-card:nth-child(4) { grid-column:span 4; }
+.service-card:nth-child(5) { grid-column:span 4; }
+.service-card:nth-child(6) { grid-column:span 6; }
+.service-card:nth-child(7) { grid-column:span 6; }
+.service-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(0,0,0,0.1); }
+.service-image { width:100%; height:200px; background-size:cover; background-position:center; border-radius:8px; margin-bottom:25px; }
+.service-icon { font-size:56px; margin-bottom:25px; }
+.service-card h3 { font-size:26px; font-weight:800; margin-bottom:15px; color:#1a202c; }
+.service-card p { color:#4a5568; line-height:1.7; margin-bottom:20px; }
+.service-features { list-style:none; }
+.service-features li { color:#4a5568; margin-bottom:10px; padding-left:22px; position:relative; font-size:15px; }
+.service-features li::before { content:'✓'; position:absolute; left:0; color:#f59e0b; font-weight:700; }
+
+.stats { background:#1a202c; padding:100px 30px; }
+.stats-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:50px; text-align:center; }
+.stat { }
+.stat-number { font-family:'Merriweather',serif; font-size:72px; font-weight:900; color:#f59e0b; margin-bottom:15px; line-height:1; }
+.stat-label { font-size:18px; color:#cbd5e0; font-weight:600; }
+
+.packages { background:#f9fafb; padding:100px 30px; }
+.packages-header { max-width:1200px; margin:0 auto 70px; text-align:center; }
+.packages-header h2 { font-family:'Merriweather',serif; font-size:48px; font-weight:900; margin-bottom:20px; color:#1a202c; }
+.packages-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.package-card { background:white; padding:50px 40px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:all .3s; position:relative; }
+.package-card:hover { transform:translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,0.15); }
+.package-card.featured { border:3px solid #f59e0b; background:linear-gradient(135deg,#ffffff,#fef3c7); }
+.package-image { width:100%; height:150px; background-size:cover; background-position:center; border-radius:12px; margin-bottom:30px; opacity:0.5; }
+.package-badge { position:absolute; top:-15px; left:40px; padding:8px 20px; background:#f59e0b; color:white; border-radius:50px; font-weight:800; font-size:13px; }
+.package-card h3 { font-size:32px; font-weight:900; margin-bottom:25px; color:#1a202c; }
+.package-price { font-family:'Merriweather',serif; font-size:56px; font-weight:900; color:#f59e0b; margin:30px 0; }
+.package-price span { font-size:20px; color:#4a5568; font-family:'Open Sans',sans-serif; }
+.package-list { list-style:none; margin:35px 0; }
+.package-list li { color:#4a5568; margin-bottom:18px; padding-left:28px; position:relative; font-size:16px; }
+.package-list li::before { content:'✓'; position:absolute; left:0; color:#f59e0b; font-weight:700; font-size:20px; }
+
+.process { background:white; padding:100px 30px; }
+.process-header { max-width:1200px; margin:0 auto 70px; text-align:center; }
+.process-header h2 { font-family:'Merriweather',serif; font-size:48px; font-weight:900; margin-bottom:20px; color:#1a202c; }
+.process-steps { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:25px; }
+.process-step { text-align:center; padding:30px 20px; background:#f9fafb; border-radius:12px; }
+.step-number { width:70px; height:70px; background:#f59e0b; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; margin:0 auto 25px; }
+.step-content h3 { font-size:20px; font-weight:800; margin-bottom:12px; color:#1a202c; }
+.step-content p { color:#4a5568; font-size:15px; }
+
+.testimonials { background:#f9fafb; padding:100px 30px; }
+.testimonials-header { max-width:1200px; margin:0 auto 70px; text-align:center; }
+.testimonials-header h2 { font-family:'Merriweather',serif; font-size:48px; font-weight:900; margin-bottom:20px; color:#1a202c; }
+.testimonials-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.testimonial-card { background:white; padding:40px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+.testimonial-rating { color:#fbbf24; font-size:20px; margin-bottom:20px; }
+.testimonial-text { font-size:16px; color:#4a5568; line-height:1.8; margin-bottom:30px; font-style:italic; }
+.testimonial-author { display:flex; align-items:center; gap:18px; }
+.author-avatar { width:60px; height:60px; border-radius:50%; background-size:cover; background-position:center; border:3px solid #f59e0b; }
+.author-info h4 { font-weight:800; margin-bottom:5px; color:#1a202c; }
+.author-info p { font-size:14px; color:#4a5568; }
+
+.cta { background:linear-gradient(135deg,#f59e0b,#d97706); padding:100px 30px; text-align:center; }
+.cta h2 { font-family:'Merriweather',serif; font-size:56px; font-weight:900; color:white; margin-bottom:25px; }
+.cta p { font-size:22px; color:rgba(255,255,255,0.95); margin-bottom:40px; }
+
+footer { background:#1a202c; color:#cbd5e0; padding:80px 30px 40px; }
+.footer-content { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:50px; margin-bottom:50px; }
+.footer-section h4 { font-family:'Merriweather',serif; font-size:22px; color:#f59e0b; margin-bottom:25px; }
+.footer-section p, .footer-section a { color:#cbd5e0; text-decoration:none; display:block; margin:12px 0; transition:color .3s; font-size:15px; }
+.footer-section a:hover { color:#f59e0b; }
+.footer-bottom { text-align:center; padding-top:40px; border-top:1px solid #2d3748; color:#718096; font-size:14px; }
+
+@media (max-width:1000px){
+  .services-masonry { grid-template-columns:repeat(6,1fr); }
+  .service-card:nth-child(n) { grid-column:span 6; }
+}
+@media (max-width:900px){
+  .hero h1 { font-size:48px; }
+  .quote-form { grid-template-columns:1fr; }
+  .packages-grid, .testimonials-grid { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .process-steps { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:768px){
+  .nav-links { position:fixed; top:70px; left:-100%; width:100%; background:white; flex-direction:column; padding:30px; gap:20px; transition:left .3s; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+  .nav-links.active{ left:0; }
+  .mobile-menu-toggle{ display:flex; }
+  .hero h1 { font-size:36px; }
+  .hero-features { flex-direction:column; gap:30px; }
+  .stats-grid, .process-steps { grid-template-columns:1fr; }
+  .footer-content { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">WebCraft</div>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn-primary" href="#contact">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg-image"></div>
+  <div class="hero-container">
+    <span class="hero-badge">Professional Web Development</span>
+    <h1>Build Websites<br>That Convert</h1>
+    <p>Professional web development services for businesses of all sizes. Fast, responsive, and SEO-optimized websites that drive results.</p>
+    <div class="hero-features">
+      <div class="hero-feature">
+        <div class="hero-feature-icon">⚡</div>
+        <div class="hero-feature-text">Fast Loading</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">📱</div>
+        <div class="hero-feature-text">Mobile First</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">🔍</div>
+        <div class="hero-feature-text">SEO Optimized</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">🛡️</div>
+        <div class="hero-feature-text">Secure & Reliable</div>
+      </div>
+    </div>
+    <div class="quote-section">
+      <h3>Get Free Quote</h3>
+      <form class="quote-form" onsubmit="event.preventDefault(); alert('Thank you! Our team will contact you within 24 hours with a detailed quote.');">
+        <div class="form-group">
+          <label>Project Type</label>
+          <select required>
+            <option value="">Select type</option>
+            <option>Business Website</option>
+            <option>E-commerce Store</option>
+            <option>Web Application</option>
+            <option>WordPress Site</option>
+            <option>Website Redesign</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="10-digit number" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group">
+          <label>Budget Range</label>
+          <select>
+            <option value="">Select range</option>
+            <option>₹25,000 - ₹50,000</option>
+            <option>₹50,000 - ₹1,00,000</option>
+            <option>₹1,00,000+</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Project Description</label>
+          <textarea placeholder="Tell us about your project requirements"></textarea>
+        </div>
+        <div class="form-group full">
+          <button class="btn-primary" style="width:100%; padding:18px; font-size:16px;">Get Free Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-header">
+    <h2>Our Services</h2>
+    <p>Comprehensive web development solutions</p>
+  </div>
+  <div class="services-masonry">
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80');"></div>
+      <div class="service-icon">🌐</div>
+      <h3>Custom Web Development</h3>
+      <p>Tailored web applications built with modern technologies and best practices.</p>
+      <ul class="service-features">
+        <li>React, Vue, Angular</li>
+        <li>Node.js, Python, PHP</li>
+        <li>Responsive design</li>
+        <li>API integration</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80');"></div>
+      <div class="service-icon">🛒</div>
+      <h3>E-commerce Development</h3>
+      <p>Powerful online stores with secure payment processing and inventory management.</p>
+      <ul class="service-features">
+        <li>Shopify, WooCommerce</li>
+        <li>Custom e-commerce</li>
+        <li>Payment gateways</li>
+        <li>Order management</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80');"></div>
+      <div class="service-icon">📝</div>
+      <h3>WordPress Development</h3>
+      <p>Custom WordPress websites with themes, plugins, and optimization.</p>
+      <ul class="service-features">
+        <li>Custom themes</li>
+        <li>Plugin development</li>
+        <li>Performance optimization</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80');"></div>
+      <div class="service-icon">🔄</div>
+      <h3>Website Redesign</h3>
+      <p>Modernize your existing website with improved design and functionality.</p>
+      <ul class="service-features">
+        <li>UI/UX improvements</li>
+        <li>Mobile optimization</li>
+        <li>Performance boost</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80');"></div>
+      <div class="service-icon">🔍</div>
+      <h3>SEO Optimization</h3>
+      <p>Optimize your website for search engines to improve visibility and rankings.</p>
+      <ul class="service-features">
+        <li>On-page SEO</li>
+        <li>Technical SEO</li>
+        <li>Speed optimization</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80');"></div>
+      <div class="service-icon">🛡️</div>
+      <h3>Maintenance & Support</h3>
+      <p>Ongoing website maintenance, updates, and technical support.</p>
+      <ul class="service-features">
+        <li>Regular updates</li>
+        <li>Security monitoring</li>
+        <li>Backup & recovery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-number">1000+</div>
+      <div class="stat-label">Websites Built</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="packages-header">
+    <h2>Web Development Packages</h2>
+    <p>Choose the right package for your needs</p>
+  </div>
+  <div class="packages-grid">
+    <div class="package-card">
+      <div class="package-image" style="background-image:url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80');"></div>
+      <div class="package-badge">Starter</div>
+      <h3>Basic Website</h3>
+      <div class="package-price">₹25K<span> one-time</span></div>
+      <ul class="package-list">
+        <li>Up to 5 pages</li>
+        <li>Responsive design</li>
+        <li>Contact form</li>
+        <li>Basic SEO</li>
+        <li>3 months support</li>
+      </ul>
+      <a class="btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Get Started</a>
+    </div>
+    <div class="package-card featured">
+      <div class="package-image" style="background-image:url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80');"></div>
+      <div class="package-badge">Most Popular</div>
+      <h3>Business Website</h3>
+      <div class="package-price">₹50K<span> one-time</span></div>
+      <ul class="package-list">
+        <li>Up to 10 pages</li>
+        <li>Custom design</li>
+        <li>CMS integration</li>
+        <li>Advanced SEO</li>
+        <li>Analytics setup</li>
+        <li>6 months support</li>
+      </ul>
+      <a class="btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Get Started</a>
+    </div>
+    <div class="package-card">
+      <div class="package-image" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80');"></div>
+      <div class="package-badge">Premium</div>
+      <h3>E-commerce Store</h3>
+      <div class="package-price">₹1L<span> one-time</span></div>
+      <ul class="package-list">
+        <li>Full e-commerce site</li>
+        <li>Payment integration</li>
+        <li>Inventory management</li>
+        <li>Admin dashboard</li>
+        <li>Mobile app (optional)</li>
+        <li>12 months support</li>
+      </ul>
+      <a class="btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-header">
+    <h2>Our Development Process</h2>
+    <p>A proven methodology for web development</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Discovery</h3>
+        <p>Understand your business goals and project requirements</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Design</h3>
+        <p>Create wireframes and design mockups for approval</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Development</h3>
+        <p>Build your website using modern technologies</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h3>Testing</h3>
+        <p>Thorough testing across devices and browsers</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h3>Launch</h3>
+        <p>Deploy your website and provide ongoing support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="testimonials-header">
+    <h2>Client Testimonials</h2>
+    <p>What our clients say about our work</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-rating">★★★★★</div>
+      <p class="testimonial-text">"WebCraft built an amazing website for our business. It's fast, beautiful, and has significantly increased our online presence. The team was professional and delivered on time!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background-image:url(https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80);"></div>
+        <div class="author-info">
+          <h4>Rajesh Kumar</h4>
+          <p>Founder, Business Solutions</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-rating">★★★★★</div>
+      <p class="testimonial-text">"Our e-commerce store built by WebCraft has been a game-changer. Sales increased by 200% after launch. The site is user-friendly, fast, and handles traffic perfectly!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background-image:url(https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80);"></div>
+        <div class="author-info">
+          <h4>Priya Sharma</h4>
+          <p>Owner, Fashion Store</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-rating">★★★★☆</div>
+      <p class="testimonial-text">"The website redesign transformed our online presence. Modern design, better user experience, and improved SEO rankings. WebCraft exceeded our expectations!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background-image:url(https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80);"></div>
+        <div class="author-info">
+          <h4>Amit Patel</h4>
+          <p>Marketing Director, TechCorp</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready to Build Your Website?</h2>
+  <p>Get a free quote and let's bring your vision to life</p>
+  <a class="btn-primary" href="mailto:hello@webcraft.in" style="background:white; color:#f59e0b; font-size:17px; padding:18px 40px;">Get Free Quote</a>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>WebCraft</h4>
+      <p>Professional web development agency creating fast, responsive, and SEO-optimized websites that drive business growth.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <a href="#services">Web Development</a>
+      <a href="#services">E-commerce</a>
+      <a href="#services">WordPress</a>
+      <a href="#services">Website Redesign</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>📞 +91 1800-XXX-XXXX</p>
+      <p>✉️ hello@webcraft.in</p>
+      <p>📍 Hyderabad, Telangana</p>
+    </div>
+    <div class="footer-section">
+      <h4>Hours</h4>
+      <p>Mon-Fri: 9 AM - 7 PM</p>
+      <p>Sat: 10 AM - 4 PM</p>
+      <p>Support: 24/7</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 WebCraft. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.getElementById('mobileMenuToggle');
+  const nav=document.getElementById('navLinks');
+  if(toggle && nav){
+    toggle.addEventListener('click',()=>{toggle.classList.toggle('active');nav.classList.toggle('active');});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.classList.remove('active');nav.classList.remove('active');}));
+  }
+});
+</script>
+</body>
+</html>
